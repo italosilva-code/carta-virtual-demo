@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Mamita — Pollo a la Brasa, Broaster y Sazón Casera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Kaushan+Script&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1410;
+    --ink-soft:#26190f;
+    --crema:#fbf2df;
+    --yema:#f6c21a;
+    --brasa:#dd5a12;
+    --brasa-deep:#8a2a1c;
+    --line: rgba(251,242,223,.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--crema);
+    font-family:'Manrope', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4,.display{
+    font-family:'Baloo 2', sans-serif;
+    line-height:1.05;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(27,20,16,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .logo-badge{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:64px;
+    width:64px;
+    border-radius:50%;
+    background:var(--crema);
+    border:3px solid var(--brasa);
+    padding:5px;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .logo-img{
+    height:100%;
+    width:100%;
+    object-fit:cover;
+    border-radius:50%;
+    display:block;
+  }
+  .topnav{display:flex; gap:28px; font-weight:600; font-size:.95rem;}
+  .topnav a{opacity:.85; transition:opacity .2s;}
+  .topnav a:hover{opacity:1; color:var(--yema);}
+  .topbtn{
+    background:var(--brasa); color:var(--crema); font-weight:700;
+    padding:9px 18px; border-radius:100px; font-size:.9rem;
+    border:1px solid rgba(0,0,0,.15);
+  }
+  @media(max-width:720px){ .topnav{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:130px 0 70px;
+    background:
+      radial-gradient(ellipse at 15% 10%, rgba(221,90,18,.18), transparent 55%),
+      radial-gradient(ellipse at 85% 90%, rgba(246,194,26,.10), transparent 50%),
+      var(--ink);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr; text-align:center;}
+    .hero-frame{margin:0 auto;}
+  }
+  .hero-eyebrow{
+    font-weight:700; font-size:.95rem; color:var(--yema);
+    letter-spacing:.4px;
+  }
+  .hero h1{
+    font-family:'Kaushan Script', cursive;
+    font-size:clamp(3.2rem, 8vw, 5.6rem);
+    color:var(--brasa);
+    -webkit-text-stroke:1.5px var(--yema);
+    text-shadow: 3px 3px 0 rgba(0,0,0,.35);
+    margin:10px 0 20px;
+    font-weight:400;
+  }
+  .hero p.tag{
+    font-size:clamp(1.02rem, 2vw, 1.25rem);
+    max-width:460px;
+    margin:0 0 30px;
+    color:var(--crema);
+    opacity:.92;
+  }
+  @media(max-width:860px){ .hero p.tag{ margin:0 auto 30px; } }
+  .hero-ctas{
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+  @media(max-width:860px){ .hero-ctas{ justify-content:center; } }
+  .btn{
+    display:inline-block;
+    padding:15px 28px;
+    border-radius:100px;
+    font-weight:700;
+    font-size:1rem;
+    transition:transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--brasa); color:var(--crema); box-shadow:0 8px 22px rgba(221,90,18,.35);}
+  .btn-ghost{background:transparent; border:2px solid var(--crema); color:var(--crema);}
+
+  /* ---------- Hero image frame ---------- */
+  .hero-frame{
+    position:relative;
+    border:10px solid var(--crema);
+    border-radius:14px;
+    background:var(--ink-soft);
+    box-shadow:0 24px 50px rgba(0,0,0,.45);
+    transform:rotate(1.5deg);
+    max-width:420px;
+    overflow:hidden;
+  }
+  .hero-frame::after{
+    content:"";
+    position:absolute; inset:0;
+    box-shadow:inset 0 0 0 2px var(--brasa);
+    pointer-events:none;
+  }
+  .hero-frame img{
+    width:100%;
+    aspect-ratio:4/5;
+    object-fit:cover;
+  }
+  .hero-frame figcaption{
+    background:var(--crema);
+    color:var(--ink);
+    font-family:'Baloo 2';
+    font-weight:700;
+    font-size:.95rem;
+    text-align:center;
+    padding:10px 8px 6px;
+  }
+
+  /* ---------- Ticker ---------- */
+  .ticker-band{
+    background:var(--yema);
+    color:var(--ink);
+    overflow:hidden;
+    white-space:nowrap;
+    border-top:4px solid var(--brasa-deep);
+    border-bottom:4px solid var(--brasa-deep);
+  }
+  .ticker-track{
+    display:inline-flex;
+    animation: scroll 26s linear infinite;
+  }
+  .ticker-item{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+    padding:13px 28px;
+    border-right:2px solid rgba(27,20,16,.25);
+  }
+  @keyframes scroll{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{ animation:none; }
+  }
+
+  /* ---------- Sections generic ---------- */
+  section{padding:80px 0;}
+  .kicker{ color:var(--yema); font-weight:700; font-size:.9rem; letter-spacing:.3px; }
+  .section-head{ text-align:center; max-width:620px; margin:0 auto 44px; }
+  .section-head h2{ font-size:clamp(2rem,4.5vw,2.6rem); color:var(--crema); margin-top:6px; }
+  .section-head p{ margin-top:10px; color:rgba(251,242,223,.72); font-size:1.02rem; }
+
+  /* ---------- CARTA ---------- */
+  .carta{ background:var(--ink); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .carta-tabs{
+    display:flex; gap:10px; overflow-x:auto; padding:4px 4px 14px;
+    margin-bottom:40px;
+    -ms-overflow-style:none;
+  }
+  .carta-tabs::-webkit-scrollbar{ height:5px; }
+  .carta-tabs::-webkit-scrollbar-thumb{ background:var(--line); border-radius:10px; }
+  .chip{
+    flex:0 0 auto;
+    padding:10px 18px;
+    border-radius:100px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--crema);
+    font-weight:600;
+    font-size:.88rem;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:all .2s;
+    font-family:'Manrope', sans-serif;
+  }
+  .chip:hover{ border-color:var(--yema); }
+  .chip.active{ background:var(--brasa); border-color:var(--brasa); color:var(--crema); }
+
+  .category-panel{ display:none; }
+  .category-panel.active{ display:block; animation:fadeIn .35s ease; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
+
+  .category-head{
+    display:flex; align-items:center; gap:22px; margin-bottom:30px; flex-wrap:wrap;
+  }
+  .category-thumb{
+    width:110px; height:110px; border-radius:18px; overflow:hidden;
+    flex-shrink:0; border:2px solid var(--line);
+  }
+  .category-thumb img{ width:100%; height:100%; object-fit:cover; }
+  .category-title h3{ font-size:1.55rem; color:var(--yema); }
+  .category-title p{ font-size:.92rem; color:rgba(251,242,223,.62); margin-top:4px; max-width:520px; }
+
+  .item-cols{ columns:2; column-gap:44px; }
+  @media(max-width:680px){ .item-cols{ columns:1; } }
+  .item-row{
+    display:flex; justify-content:space-between; align-items:baseline; gap:14px;
+    padding:12px 0; border-bottom:1px dashed var(--line);
+    break-inside:avoid;
+  }
+  .item-name{ font-weight:700; font-size:.98rem; color:var(--crema); }
+  .item-desc{ font-size:.83rem; color:rgba(251,242,223,.58); margin-top:2px; }
+  .item-price{ font-family:'Baloo 2'; font-weight:700; color:var(--yema); font-size:1rem; white-space:nowrap; }
+
+  .subgroup-title{ font-family:'Baloo 2'; color:var(--brasa); font-size:1.05rem; margin:30px 0 10px; }
+  .subgroup-title:first-child{ margin-top:0; }
+  .subgroup-price{
+    display:inline-block; margin-left:10px; background:var(--yema); color:var(--ink);
+    font-size:.78rem; font-weight:800; padding:3px 10px; border-radius:100px; vertical-align:middle;
+  }
+
+  .note-box{
+    margin-top:26px; background:var(--ink-soft); border:1px solid var(--line);
+    border-radius:16px; padding:20px 22px;
+  }
+  .note-box h4{ font-family:'Baloo 2'; color:var(--yema); font-size:1rem; margin-bottom:12px; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag-row span{
+    background:rgba(246,194,26,.10); border:1px solid rgba(246,194,26,.3);
+    color:var(--crema); padding:6px 13px; border-radius:100px; font-size:.8rem;
+  }
+  .note-box .extra{ margin-top:12px; font-size:.85rem; color:rgba(251,242,223,.6); }
+
+  .promo-strip{
+    display:flex; align-items:center; gap:22px; margin-bottom:30px;
+    background:linear-gradient(120deg, rgba(221,90,18,.16), transparent);
+    border:1px solid var(--line); border-radius:18px; padding:16px; flex-wrap:wrap;
+  }
+  .promo-strip img{ width:140px; border-radius:12px; flex-shrink:0; }
+  .promo-strip .promo-copy b{ color:var(--yema); font-family:'Baloo 2'; font-size:1.1rem; display:block; margin-bottom:4px;}
+  .promo-strip .promo-copy span{ font-size:.88rem; color:rgba(251,242,223,.7); }
+
+  /* Pizza size table */
+  .size-table-wrap{ overflow-x:auto; }
+  .size-table{ width:100%; border-collapse:collapse; font-size:.88rem; min-width:560px; }
+  .size-table thead th{
+    font-family:'Baloo 2'; color:var(--ink); background:var(--yema);
+    padding:9px 6px; font-size:.72rem; text-transform:uppercase; letter-spacing:.03em;
+  }
+  .size-table thead th:first-child{ background:transparent; }
+  .size-table td{ padding:11px 6px; border-bottom:1px dashed var(--line); text-align:center; }
+  .size-table td:first-child{ text-align:left; }
+  .pizza-name{ font-weight:700; color:var(--crema); display:block; }
+  .pizza-desc{ font-size:.76rem; color:rgba(251,242,223,.55); display:block; margin-top:2px; }
+  .size-table td:not(:first-child){ color:var(--yema); font-family:'Baloo 2'; font-weight:700; }
+
+  /* Combos */
+  .combo-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; }
+  .combo-card{
+    border:1px solid var(--line); border-radius:18px; overflow:hidden;
+    background:var(--ink-soft); display:flex; flex-direction:column;
+  }
+  .combo-card img{ width:100%; height:140px; object-fit:cover; }
+  .combo-body{ padding:18px 18px 20px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .combo-body h4{ font-family:'Baloo 2'; color:var(--yema); font-size:1.1rem; }
+  .combo-body ul{ list-style:none; font-size:.83rem; color:rgba(251,242,223,.72); display:flex; flex-direction:column; gap:3px; }
+  .combo-body ul li::before{ content:"+ "; color:var(--brasa); font-weight:700; }
+  .combo-price{
+    margin-top:auto; font-family:'Baloo 2'; font-weight:800; color:var(--yema);
+    font-size:1.25rem; padding-top:10px; border-top:1px dashed var(--line);
+  }
+
+  /* ---------- Contact / footer ---------- */
+  .contact{
+    background:linear-gradient(180deg, var(--ink), #100b08);
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  .contact h2{ font-size:clamp(2rem,5vw,2.8rem); color:var(--yema); margin-bottom:14px;}
+  .contact p{ color:rgba(251,242,223,.78); max-width:480px; margin:0 auto 30px; font-size:1.05rem;}
+  .contact-grid{
+    display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:44px;
+  }
+  .info-pill{
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px 24px;
+    min-width:190px;
+    text-align:left;
+  }
+  .info-pill .label{ font-size:.82rem; color:var(--brasa); font-weight:700; margin-bottom:4px;}
+  .info-pill .value{ font-family:'Baloo 2'; font-weight:700; font-size:1.05rem; }
+
+  footer{
+    padding:26px 0 34px;
+    text-align:center;
+    font-size:.85rem;
+    color:rgba(251,242,223,.45);
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="wrap">
+      <a href="#inicio" class="logo-badge"><img class="logo-img" src="assets/logo.png" alt="La Mamita"></a>
+      <nav class="topnav">
+        <a href="#inicio">Inicio</a>
+        <a href="#carta">Carta</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="topbtn" href="https://wa.me/51926939266" target="_blank" rel="noopener">Pedir ahora</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-eyebrow">Pucallpa · Delivery y presencial</div>
+        <h1>La Mamita</h1>
+        <p class="tag">Como en casa de la abuela, pero con brasa, horno y delivery. Pollo a la brasa, broaster, pizzas y más.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://wa.me/51926939266" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          <a class="btn btn-ghost" href="#carta">Ver la carta</a>
+        </div>
+      </div>
+      <figure class="hero-frame">
+        <img src="assets/fachada.jpg" alt="Local de La Mamita en Pucallpa">
+        <figcaption>Nuestro local en Pucallpa</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- TICKER -->
+  <div class="ticker-band">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <!-- CARTA -->
+  <section id="carta" class="carta">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Nuestra carta</div>
+        <h2>Todo lo que preparamos</h2>
+        <p>Elige una categoría para ver los platillos y precios. Delivery al 926 939 266.</p>
+      </div>
+
+      <div class="carta-tabs" id="cartaTabs">
+        <button class="chip active" data-target="cat-brasa">Pollo a la Brasa</button>
+        <button class="chip" data-target="cat-broaster">Broaster</button>
+        <button class="chip" data-target="cat-salchipapas">Salchipapas</button>
+        <button class="chip" data-target="cat-alitas">Alitas</button>
+        <button class="chip" data-target="cat-hamburguesas">Hamburguesas</button>
+        <button class="chip" data-target="cat-chicharron">Pan con Chicharrón</button>
+        <button class="chip" data-target="cat-pizzas">Pizzas</button>
+        <button class="chip" data-target="cat-pocket">Pocket Pizza</button>
+        <button class="chip" data-target="cat-conos">Conos</button>
+        <button class="chip" data-target="cat-dia">Menú del día</button>
+        <button class="chip" data-target="cat-combos">Combos</button>
+      </div>
+
+      <!-- POLLO A LA BRASA -->
+      <div class="category-panel active" id="cat-brasa">
+        <div class="category-head">
+          <div class="category-thumb"><img src="assets/menu/brasa.jpg" alt="Pollo a la Brasa"></div>
+          <div class="category-title">
+            <h3>Pollo a la Brasa · Mostrito</h3>
+            <p>A la leña, con papas fritas. Súmale una bebida al estilo "mostrito".</p>
+          </div>
+        </div>
+        <div class="item-cols">
+          <div class="item-row"><div><div class="item-name">1/8 pollo a la brasa</div><div class="item-desc">Con papas fritas</div></div><div class="item-price">S/ 10.00</div></div>
+          <div class="item-row"><div><div class="item-name">1/4 pollo a la brasa</div><div class="item-desc">Con papas fritas</div></div><div class="item-price">S/ 18.00</div></div>
+          <div class="item-row"><div><div class="item-name">1/2 pollo a la brasa</div><div class="item-desc">Con papas fritas</div></div><div class="item-price">S/ 35.00</div></div>
+          <div class="item-row"><div><div class="item-name">1 pollo entero a la brasa</div><div class="item-desc">Con papas fritas</div></div><div class="item-price">S/ 65.00</div></div>
+        </div>
+        <div class="note-box">
+          <h4>Versión "Mostrito" (con bebida)</h4>
+          <div class="item-cols">
+            <div class="item-row"><div><div class="item-name">1/8 + 1 Guaranita</div></div><div class="item-price">S/ 10.90</div></div>
+            <div class="item-row"><div><div class="item-name">1/4 + 1 vaso de refresco</div></div><div class="item-price">S/ 19.90</div></div>
+            <div class="item-row"><div><div class="item-name">1/2 + 1 litro de gaseosa</div></div><div class="item-price">S/ 39.90</div></div>
+            <div class="item-row"><div><div class="item-name">Entero + 1½L de gaseosa</div></div><div class="item-price">S/ 69.90</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BROASTER -->
+      <div class="category-panel" id="cat-broaster">
+        <div class="category-head">
+          <div class="category-thumb"><img src="assets/menu/broaster.jpg" alt="Broaster"></div>
+          <div class="category-title">
+            <h3>Broaster</h3>
+            <p>Todas las presas vienen con arroz chaufa, papas fritas y ensalada.</p>
+          </div>
+        </div>
+        <div class="item-cols">
+          <div class="item-row"><div><div class="item-name">Broaster Ala</div><div class="item-desc">1/8 de pollo</div></div><div class="item-price">S/ 8.00</div></div>
+          <div class="item-row"><div><div class="item-name">Broaster Pierna</div><div class="item-desc">1/8 de pollo</div></div><div class="item-price">S/ 10.00</div></div>
+          <div class="item-row"><div><div class="item-name">Broaster Entrepierna</div><div class="item-desc">1/8 de pollo</div></div><div class="item-price">S/ 10.00</div></div>
+          <div class="item-row"><div><div class="item-name">Broaster Pecho</div><div class="item-desc">1/8 de pollo</div></div><div class="item-price">S/ 10.00</div></div>
+          <div class="item-row"><div><div class="item-name">Duo Broaster</div><div class="item-desc">(2) 1/8 de pollo</div></div><div class="item-price">S/ 18.00</div></div>
+          <div class="item-row"><div><div class="item-name">Salchibroaster Simple</div><div class="item-desc">1/8 de pollo + salchipapa</div></div><div class="item-price">S/ 12.00</div></div>
+          <div class="item-row"><div><div class="item-name">Salchibroaster Especial</div><div class="item-desc">1/8 de pollo + salchipapa especial</div></div><div class="item-price">S/ 16.00</div></div>
+          <div class="item-row"><div><div class="item-name">Salchibroaster Duo Especial</div><div class="item-desc">(2) 1/8 de pollo + salchipapa especial</div></div><div class="item-price">S/ 23.00</div></div>
+        </div>
+      </div>
+
+      <!-- SALCHIPAPAS -->
+      <div class="category-panel" id="cat-salchipapas">
+        <div class="category-head">
+          <div class="category-thumb"><img src="assets/menu/salchipapas.jpg" alt="Salchipapas"></div>
+          <div class="category-title">
+            <h3>Salchipapas</h3>
+            <p>Papas fritas con nuestros toppings y salsas de la casa.</p>
+          </div>
+        </div>
+        <div class="item-cols">
+          <div class="item-row"><div class="item-name">Salchipapa Especial</div><div class="item-price">S/ 9.00</div></div>
+          <div class="item-row"><div class="item-name">Salchichaufa</div><div class="item-price">S/ 10.00</div></div>
+          <div class="item-row"><div class="item-name">Salchicheese</div><div class="item-price">S/ 15.00</div></div>
+          <div class="item-row"><div class="item-name">Choripapas</div><div class="item-price">S/ 12.00</div></div>
+          <div class="item-row"><div class="item-name">Salchipapa Mixta</div><div class="item-price">S/ 15.00</div></div>
+          <div class="item-row"><div class="item-name">Salchipapa Royal</div><div class="item-price">S/ 20.00</div></div>
+          <div class="item-row"><div class="item-name">Salchipapa Nuggets</div><div class="item-price">S/ 15.00</div></div>
+        </div>
+      </div>
+
+      <!-- ALITAS -->
+      <div class="category-panel" id="cat-alitas">
+        <div class="category-head">
+          <div class="category-thumb"><img src="assets/menu/alitas.jpg" alt="Alitas"></div>
+          <div class="category-title">
+            <h3>Alitas</h3>
+            <p>Por piezas, con la cantidad de salsas incluidas según el tamaño.</p>
+          </div>
+        </div>
+        <div class="item-cols">
+          <div class="item-row"><div><div class="item-name">3 piezas</div><div class="item-desc">Solo papas</div></div><div class="item-price">S/ 13.00</div></div>
+          <div class="item-row"><div><div class="item-name">3 piezas</div><div class="item-desc">+ arroz chaufa</div></div><div class="item-price">S/ 15.00</div></div>
+          <div class="item-row"><div><div class="item-name">6 piezas</div><div class="item-desc">1 salsa</div></div><div class="item-price">S/ 20.00</div></div>
+          <div class="item-row"><div><div class="item-name">8 piezas</div><div class="item-desc">2 salsas</div></div><div class="item-price">S/ 25.00</div></div>
+          <div class="item-row"><div><div class="item-name">10 piezas</div><div class="item-desc">2 salsas</div></div><div class="item-price">S/ 32.00</div></div>
+          <div class="item-row"><div><div class="item-name">12 piezas</div><div class="item-desc">3 salsas</div></div><div class="item-price">S/ 35.00</div></div>
+          <div class="item-row"><div><div class="item-name">16 piezas</div><div class="item-desc">4 salsas</div></div><div class="item-price">S/ 45.00</div></div>
+          <div class="item-row"><div><div class="item-name">22 piezas</div><div class="item-desc">4 salsas</div></div><div class="item-price">S/ 60.00</div></div>
+          <div class="item-row"><div><div class="item-name">30 piezas</div><div class="item-desc">5 salsas</div></div><div class="item-price">S/ 80.00</div></div>
+          <div class="item-row"><div><div class="item-name">45 piezas</div><div class="item-desc">5 salsas</div></div><div class="item-price">S/ 120.00</div></div>
+        </div>
+        <div class="note-box">
+          <h4>Elige tu guarnición</h4>
+          <div class="tag-row">
+            <span>Solo papas</span><span>Arroz chaufa y papas fritas</span><span>Solo patacones</span><span>Solo arroz chaufa</span>
+          </div>
+          <p class="extra">+ S/5 por guarnición adicional</p>
+        </div>
+        <div class="note-box">
+          <h4>Elige tu salsa</h4>
+          <div class="tag-row">
+            <span>Fritas</span><span>Broaster</span><span>BBQ tradicional</span><span>BBQ picante</span>
+            <span>Acevichadas</span><span>Acevichadas picante</span><span>BBQ Maracuyá</span><span>Maracuyá hot (picante)</span>
+            <span>Tres quesos</span><span>Zumo limón</span><span>Charapita</span><span>Oriental</span>
+            <span>Honey (miel)</span><span>Cocona</span><span>Honey mustard</span><span>Golf</span>
+            <span>Hot Honey (miel picante)</span><span>Ají pollero de casa</span>
+          </div>
+          <p class="extra">+ S/3 por salsa adicional</p>
+        </div>
+      </div>
+
+      <!-- HAMBURGUESAS -->
+      <div class="category-panel" id="cat-hamburguesas">
+        <div class="category-head">
+          <div class="category-thumb"><img src="assets/menu/hamburguesas.jpg" alt="Hamburguesas artesanales"></div>
+          <div class="category-title">
+            <h3>Hamburguesas Artesanales</h3>
+            <p>Carne artesanal preparada en casa.</p>
+          </div>
+        </div>
+        <div class="item-cols">
+          <div class="item-row"><div><div class="item-name">Hamburguesa Clásica</div><div class="item-desc">Carne artesanal + papas fritas</div></div><div class="item-price">S/ 10.00</div></div>
+          <div class="item-row"><div><div class="item-name">Hamburguesa Royal</div><div class="item-desc">Carne artesanal + huevo + queso + jamón + papas fritas</div></div><div class="item-price">S/ 15.00</div></div>
+          <div class="item-row"><div><div class="item-name">Hamburguesa Hawaiana</div><div class="item-desc">Carne artesanal + piña + doble queso + papas fritas</div></div><div class="item-price">S/ 17.00</div></div>
+          <div class="item-row"><div><div class="item-name">Hamburguesa Especial</div><div class="item-desc">Doble carne artesanal + chorizo + tocino + huevo + papas fritas</div></div><div class="item-price">S/ 28.00</div></div>
+        </div>
+        <div class="subgroup-title">Versión personal</div>
+        <div class="item-cols">
+          <div class="item-row"><div class="item-name">Hamburguesa Simple</div><div class="item-price">S/ 6.00</div></div>
+          <div class="item-row"><div class="item-name">Hamburguesa Royal</div><div class="item-price">S/ 8.00</div></div>
+          <div class="item-row"><div class="item-name">Hamburguesa Hawaiana</div><div class="item-price">S/ 10.00</div></div>
+        </div>
+      </div>
+
+      <!-- PAN CON CHICHARRON -->
+      <div class="category-panel" id="cat-chicharron">
+        <div class="category-head">
+          <div class="category-thumb"><img src="assets/menu/chicharron.jpg" alt="Pan con chicharrón"></div>
+          <div class="category-title">
+            <h3>Pan con Chicharrón</h3>
+            <p>Chicharrón de cerdo, camote y salsa criolla.</p>
+          </div>
+        </div>
+        <div class="item-cols">
+          <div class="item-row"><div class="item-name">Pan con Chicharrón</div><div class="item-price">S/ 14.00</div></div>
+          <div class="item-row"><div class="item-name">Chicharrón de Chancho</div><div class="item-price">S/ 12.00</div></div>
+          <div class="item-row"><div><div class="item-name">Chicharrón de Chancho</div><div class="item-desc">+ arroz chaufa y plátano frito, o solo plátano frito</div></div><div class="item-price">S/ 15.00</div></div>
+          <div class="item-row"><div class="item-name">Chanchipapa</div><div class="item-price">S/ 15.00</div></div>
+        </div>
+      </div>
+
+      <!-- PIZZAS -->
+      <div class="category-panel" id="cat-pizzas">
+        <div class="category-head">
+          <div class="category-thumb"><img src="assets/menu/pizzas.jpg" alt="Pizzas"></div>
+          <div class="category-title">
+            <h3>Pizzas</h3>
+            <p>Masa artesanal en 4 tamaños: Personal, Mediana, Grande y Súper Grande.</p>
+          </div>
+        </div>
+        <div class="promo-strip">
+          <img src="assets/menu/promo_pizza.jpg" alt="Promo 2 pizzas medianas">
+          <div class="promo-copy">
+            <b>Pizza mediana 2 x S/30</b>
+            <span>Sabor a escoger: Jamón, Americana, Hawaiana o Peperoni. Delivery 928 939 266.</span>
+          </div>
+        </div>
+        <div class="size-table-wrap">
+          <table class="size-table">
+            <thead><tr><th></th><th>Personal</th><th>Mediana</th><th>Grande</th><th>S. Grande</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pizza-name">Jamón</span><span class="pizza-desc">Queso mozzarella + jamón</span></td><td>10</td><td>13</td><td>30</td><td>40</td></tr>
+              <tr><td><span class="pizza-name">Americana</span><span class="pizza-desc">Queso mozzarella + jamón + aceituna + pimentón</span></td><td>10</td><td>15</td><td>35</td><td>44</td></tr>
+              <tr><td><span class="pizza-name">Hawaiana</span><span class="pizza-desc">Queso mozzarella + jamón + piña</span></td><td>14</td><td>18</td><td>37</td><td>48</td></tr>
+              <tr><td><span class="pizza-name">Peperoni</span><span class="pizza-desc">Queso mozzarella + peperoni</span></td><td>16</td><td>20</td><td>40</td><td>50</td></tr>
+              <tr><td><span class="pizza-name">Tropical</span><span class="pizza-desc">Queso mozzarella + jamón + piña + durazno</span></td><td>16</td><td>20</td><td>40</td><td>50</td></tr>
+              <tr><td><span class="pizza-name">Continental</span><span class="pizza-desc">Mozarella + salsa de tomate + peperoni + aceituna + pimentón</span></td><td>16</td><td>22</td><td>43</td><td>52</td></tr>
+              <tr><td><span class="pizza-name">Mixta</span><span class="pizza-desc">Queso mozzarella + jamón + chorizo + peperoni</span></td><td>16</td><td>25</td><td>45</td><td>55</td></tr>
+              <tr><td><span class="pizza-name">BBQ</span><span class="pizza-desc">Queso mozzarella + trozos de pollo bañado en salsa BBQ + chorizo</span></td><td>20</td><td>27</td><td>50</td><td>56</td></tr>
+              <tr><td><span class="pizza-name">Portuguesa</span><span class="pizza-desc">Queso mozzarella + jamón + chorizo + peperoni + aceituna + tocino</span></td><td>22</td><td>30</td><td>55</td><td>65</td></tr>
+              <tr><td><span class="pizza-name">Carnívora</span><span class="pizza-desc">Queso mozzarella + trozos de carne + chorizo + tocino + jamón</span></td><td>22</td><td>30</td><td>55</td><td>65</td></tr>
+              <tr><td><span class="pizza-name">Vegetariana</span><span class="pizza-desc">Queso mozzarella + tomate + aceitunas + cebolla + pimentón + champiñones</span></td><td>20</td><td>28</td><td>52</td><td>60</td></tr>
+              <tr><td><span class="pizza-name">Regional</span><span class="pizza-desc">Queso mozzarella + chorizo regional + cecina</span></td><td>25</td><td>35</td><td>60</td><td>70</td></tr>
+              <tr><td><span class="pizza-name">4 Estaciones</span><span class="pizza-desc">Jamón / Hawaiana / Peperoni / Mixta</span></td><td>25</td><td>35</td><td>60</td><td>70</td></tr>
+              <tr><td><span class="pizza-name">La Mamita</span><span class="pizza-desc">Mozzarella + carne molida + tocino + chorizo + peperoni + champiñones + jamón + durazno + piña</span></td><td>25</td><td>38</td><td>65</td><td>75</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- POCKET PIZZA -->
+      <div class="category-panel" id="cat-pocket">
+        <div class="category-head">
+          <div class="category-thumb"><img src="assets/menu/pocket_pizza.jpg" alt="Pocket Pizza"></div>
+          <div class="category-title">
+            <h3>Pocket Pizza</h3>
+            <p>Pizza en formato de bolsillo, 25 cm de puro sabor.</p>
+          </div>
+        </div>
+        <div class="subgroup-title">Clásicas <span class="subgroup-price">S/ 15.00</span></div>
+        <div class="tag-row">
+          <span>Jamón</span><span>Hawaiana</span><span>Peperoni</span><span>Tropical</span>
+        </div>
+        <div class="subgroup-title">VIP <span class="subgroup-price">S/ 20.00</span></div>
+        <div class="tag-row">
+          <span>Lomo saltado</span><span>Crazy (pollo, piña, champiñón)</span><span>Hot (tabasco, peperoni, tocino, chorizo)</span><span>4 quesos</span>
+        </div>
+      </div>
+
+      <!-- CONOS -->
+      <div class="category-panel" id="cat-conos">
+        <div class="category-head">
+          <div class="category-thumb"><img src="assets/menu/conos.jpg" alt="Conos"></div>
+          <div class="category-title">
+            <h3>Conos</h3>
+            <p>Para llevar y picar. Los Super Cono incluyen refresco.</p>
+          </div>
+        </div>
+        <div class="item-cols">
+          <div class="item-row"><div class="item-name">Salchicono</div><div class="item-price">S/ 5.00</div></div>
+          <div class="item-row"><div class="item-name">Cono Nuggets</div><div class="item-price">S/ 5.00</div></div>
+          <div class="item-row"><div class="item-name">Cono Alitas</div><div class="item-price">S/ 7.00</div></div>
+        </div>
+        <div class="subgroup-title">Super Cono <span class="subgroup-price">Incluye refresco</span></div>
+        <div class="item-cols">
+          <div class="item-row"><div class="item-name">S. Cono Salchi</div><div class="item-price">S/ 10.00</div></div>
+          <div class="item-row"><div class="item-name">S. Cono Salchicheese</div><div class="item-price">S/ 15.00</div></div>
+          <div class="item-row"><div class="item-name">S. Cono Mollejitas</div><div class="item-price">S/ 15.00</div></div>
+          <div class="item-row"><div class="item-name">S. Cono Chicharrón</div><div class="item-price">S/ 15.00</div></div>
+          <div class="item-row"><div><div class="item-name">S. Cono BBQ</div><div class="item-desc">4 piezas</div></div><div class="item-price">S/ 18.00</div></div>
+          <div class="item-row"><div><div class="item-name">S. Cono Broaster</div><div class="item-desc">4 piezas</div></div><div class="item-price">S/ 18.00</div></div>
+          <div class="item-row"><div><div class="item-name">S. Cono Acevichado</div><div class="item-desc">4 piezas</div></div><div class="item-price">S/ 18.00</div></div>
+        </div>
+      </div>
+
+      <!-- MENU DEL DIA -->
+      <div class="category-panel" id="cat-dia">
+        <div class="category-head">
+          <div class="category-thumb"><img src="assets/menu/menu15.jpg" alt="Menú del día"></div>
+          <div class="category-title">
+            <h3>Menú del día</h3>
+            <p>Platos tradicionales, todos a S/ 15.00.</p>
+          </div>
+        </div>
+
+        <div class="subgroup-title">Tallarín verde <span class="subgroup-price">S/ 15.00</span></div>
+        <div class="tag-row">
+          <span>c/ bistec</span><span>c/ pechuga a la plancha</span><span>c/ chuleta</span><span>c/ 1/8 de brasa</span><span>c/ broaster</span>
+        </div>
+
+        <div class="subgroup-title">Platos a la carta <span class="subgroup-price">S/ 15.00</span></div>
+        <div class="tag-row">
+          <span>Pechuga a la plancha</span><span>Bistec c/ papas fritas</span><span>Tallarín saltado de pollo</span>
+          <span>Tallarín saltado de res</span><span>Tallarín saltado regional</span><span>Chicharrón de pollo</span>
+          <span>Pollo saltado</span><span>Lomo saltado</span><span>Mollejitas a la plancha</span>
+        </div>
+
+        <div class="subgroup-title">Arroz chaufa <span class="subgroup-price">S/ 15.00</span></div>
+        <div class="tag-row">
+          <span>De pollo</span><span>De res</span><span>De chancho</span><span>Regional</span><span>Brasa</span><span>Mixto (pollo, res)</span>
+        </div>
+      </div>
+
+      <!-- COMBOS -->
+      <div class="category-panel" id="cat-combos">
+        <div class="category-head">
+          <div class="category-thumb"><img src="assets/menu/combos.jpg" alt="Combos"></div>
+          <div class="category-title">
+            <h3>Combos</h3>
+            <p>Combinaciones armadas para compartir.</p>
+          </div>
+        </div>
+        <div class="combo-grid">
+          <div class="combo-card">
+            <img src="assets/menu/alitas.jpg" alt="Combo 01">
+            <div class="combo-body">
+              <h4>Combo 01</h4>
+              <ul><li>4 piezas de alitas</li><li>Salchipapa</li><li>1 gaseosa</li><li>Papas fritas</li><li>Arroz chaufa</li></ul>
+              <div class="combo-price">S/ 20.00</div>
+            </div>
+          </div>
+          <div class="combo-card">
+            <img src="assets/menu/salchipapas.jpg" alt="Combo 02 Mollejita">
+            <div class="combo-body">
+              <h4>Combo 02 · Mollejita</h4>
+              <ul><li>Salchipapa</li><li>1 gaseosa</li><li>Papas fritas</li><li>Arroz chaufa</li></ul>
+              <div class="combo-price">S/ 20.00</div>
+            </div>
+          </div>
+          <div class="combo-card">
+            <img src="assets/menu/broaster.jpg" alt="Combo 03">
+            <div class="combo-body">
+              <h4>Combo 03</h4>
+              <ul><li>6 piezas de alitas</li><li>Broaster</li><li>1 gaseosa</li><li>Papas fritas</li><li>Arroz chaufa</li></ul>
+              <div class="combo-price">S/ 26.00</div>
+            </div>
+          </div>
+          <div class="combo-card">
+            <img src="assets/menu/alitas.jpg" alt="Combo 04">
+            <div class="combo-body">
+              <h4>Combo 04</h4>
+              <ul><li>16 piezas de alitas</li><li>2 salsas a escoger</li><li>Papas fritas</li><li>Ensalada</li><li>1 litro de refresco</li></ul>
+              <div class="combo-price">S/ 47.00</div>
+            </div>
+          </div>
+          <div class="combo-card">
+            <img src="assets/menu/combos.jpg" alt="Combo 05">
+            <div class="combo-body">
+              <h4>Combo 05</h4>
+              <ul><li>22 piezas de alitas</li><li>2 salsas a escoger</li><li>Papas fritas</li><li>Ensalada</li><li>1 litro de refresco</li></ul>
+              <div class="combo-price">S/ 62.00</div>
+            </div>
+          </div>
+          <div class="combo-card">
+            <img src="assets/menu/hamburguesas.jpg" alt="Combo 06">
+            <div class="combo-body">
+              <h4>Combo 06</h4>
+              <ul><li>Hamburguesa a lo pobre (carne + huevo + plátano)</li><li>Salchipapa especial</li></ul>
+              <div class="combo-price">S/ 19.90</div>
+            </div>
+          </div>
+          <div class="combo-card">
+            <img src="assets/menu/broaster.jpg" alt="Combo Broaster Personal">
+            <div class="combo-body">
+              <h4>Combo Broaster Personal</h4>
+              <ul><li>Salchibroaster</li><li>Frappé</li></ul>
+              <div class="combo-price">S/ 19.90</div>
+            </div>
+          </div>
+          <div class="combo-card">
+            <img src="assets/menu/alitas.jpg" alt="Combo Perfecto">
+            <div class="combo-body">
+              <h4>Combo Perfecto</h4>
+              <ul><li>6 alitas (broaster, BBQ o acevichada)</li><li>Papas fritas</li><li>1 frappé</li></ul>
+              <div class="combo-price">S/ 25.00</div>
+            </div>
+          </div>
+          <div class="combo-card">
+            <img src="assets/menu/promo_pizza.jpg" alt="Combo Dúo Perfecto">
+            <div class="combo-body">
+              <h4>Combo Dúo Perfecto</h4>
+              <ul><li>Pizza personal (jamón, hawaiana, americana o peperoni)</li><li>Frappé, sabor a elección</li></ul>
+              <div class="combo-price">S/ 20.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="contact">
+    <div class="wrap">
+      <h2>Pide sin salir de casa</h2>
+      <p>Escríbenos por WhatsApp y coordinamos tu pedido para delivery o recojo en el local.</p>
+      <div class="contact-grid">
+        <div class="info-pill">
+          <div class="label">Delivery / WhatsApp</div>
+          <div class="value">926 939 266</div>
+        </div>
+        <div class="info-pill">
+          <div class="label">Ubicación</div>
+          <div class="value">Pucallpa, Perú</div>
+        </div>
+        <div class="info-pill">
+          <div class="label">Servicio</div>
+          <div class="value">Salón y delivery</div>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/51926939266" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> La Mamita — Pollo a la Brasa, Broaster y Sazón Casera.
+  </footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const items = ["PIZZAS","ALITAS","PAN CON CHICHARRÓN","FRAPPES","JUGOS","POLLO A LA BRASA","BROASTER","SALCHIPAPAS"];
+  const track = document.getElementById('ticker');
+  const build = () => items.map(t => `<span class="ticker-item">${t}</span>`).join('');
+  track.innerHTML = build() + build();
+
+  document.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      document.querySelectorAll('.category-panel').forEach(p=>p.classList.remove('active'));
+      chip.classList.add('active');
+      document.getElementById(chip.dataset.target).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
